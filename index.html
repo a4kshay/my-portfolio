@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="blood" data-motion="on">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akshay Kumar — CS Engineer & AI/ML Developer</title>
+    <title>Akshay Kumar — CS Engineer </title>
     <meta name="description"
         content="Portfolio of Akshay Kumar — A passionate Computer Science Engineer specializing in Data Science, AI/ML, Java, and Python. SIH'25 Finalist.">
+    <meta name="theme-color" content="#ECE7DC">
 
-    <!-- Fonts -->
+    <!-- Fonts (editorial stack) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
     <!-- Icons -->
@@ -19,435 +21,750 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Akshay Kumar",
+        "jobTitle": "Software Engineer",
+        "email": "mailto:a4kshayy@gmail.com",
+        "sameAs": [
+            "https://github.com/a4kshay",
+            "https://www.linkedin.com/in/akshattt/"
+        ],
+        "knowsAbout": ["Python", "Java", "AI/ML", "Data Science", "TensorFlow", "OpenCV"]
+    }
+    </script>
 </head>
 
 <body>
-    <canvas id="particles-bg"></canvas>
-    <nav>
-        <div class="container nav-container">
-            <a href="#home" class="logo">Akshay Kumar</a>
-            <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#dsa">DSA</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
+    <!-- Grain overlay -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Ink trail canvas -->
+    <canvas class="ink-trail" aria-hidden="true"></canvas>
+
+    <!-- Custom cursor -->
+    <div class="cursor" aria-hidden="true">
+        <span class="cursor__label"></span>
+    </div>
+
+    <!-- Skip link -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Top bar / Navigation -->
+    <header class="topbar">
+        <a href="#opening" class="brand">
+            <span class="brand__mark" aria-hidden="true">AK</span>
+            <span class="brand__handle">Akshay Kumar</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Primary">
+            <a href="#work" class="navlink"><span class="navlink__no" aria-hidden="true">02</span>Work</a>
+            <a href="#stack" class="navlink"><span class="navlink__no" aria-hidden="true">03</span>Stack</a>
+            <a href="#story" class="navlink"><span class="navlink__no" aria-hidden="true">04</span>About</a>
+            <a href="#contact" class="navlink"><span class="navlink__no" aria-hidden="true">08</span>Contact</a>
+        </nav>
+        <div class="topbar__tools">
+            <div class="theme-dots" role="group" aria-label="Colour theme">
+                <button type="button" class="theme-dot" data-theme="blood" style="--dot:#B4101C" aria-pressed="true"
+                    title="Blood"></button>
+                <button type="button" class="theme-dot" data-theme="aged" style="--dot:#932517" aria-pressed="false"
+                    title="Aged"></button>
+                <button type="button" class="theme-dot" data-theme="indigo" style="--dot:#1F3FAE" aria-pressed="false"
+                    title="Indigo"></button>
+                <button type="button" class="theme-dot" data-theme="moss" style="--dot:#33603B" aria-pressed="false"
+                    title="Moss"></button>
             </div>
         </div>
-    </nav>
+        <button type="button" class="menu-btn" aria-expanded="false">
+            <span class="menu-btn__bars" aria-hidden="true"></span>Menu
+        </button>
+    </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="home">
-            <div class="container">
-                <div class="hero-content">
-                    <div class="hero-badge">
-                        <span class="status-dot"></span> Open to opportunities
-                    </div>
-                    <h2 class="gradient-text">Hello, I'm Akshay Kumar</h2>
-                    <h1 class="hero-title">Code • Learn • Build</h1>
-                    <p class="hero-subtitle">A passionate Computer Science Engineer | Specializing in Data Science,
-                        AI/ML, and Software Development.</p>
-                    <div class="cta-group">
-                        <a href="#projects" class="btn">View Work</a>
-                        <a href="#contact" class="btn btn-outline">Contact Me</a>
-                        <a href="https://github.com/a4kshay" target="_blank" class="btn btn-github">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
-                    <div class="tech-stack-hero">
-                        <span>Stack:</span>
-                        <i class="fab fa-python" title="Python"></i>
-                        <i class="fab fa-java" title="Java"></i>
-                        <i class="fas fa-database" title="SQL"></i>
-                        <i class="fab fa-js-square" title="JavaScript"></i>
-                        <i class="fas fa-brain" title="AI/ML"></i>
-                    </div>
+    <!-- Mobile Menu Dialog -->
+    <dialog class="menu" aria-label="Chapters">
+        <div class="menu__inner">
+            <div class="menu__top">
+                <span class="label">Volume 01 — Contents</span>
+                <button type="button" class="menu__close">Close</button>
+            </div>
+            <ol class="menu__list">
+                <li><a href="#opening" class="menu__link"><span class="menu__no">01</span><span
+                            class="menu__label">Opening</span></a></li>
+                <li><a href="#work" class="menu__link"><span class="menu__no">02</span><span
+                            class="menu__label">Selected Work</span></a></li>
+                <li><a href="#stack" class="menu__link"><span class="menu__no">03</span><span class="menu__label">The
+                            Stack</span></a></li>
+                <li><a href="#story" class="menu__link"><span class="menu__no">04</span><span
+                            class="menu__label">Story</span></a></li>
+                <li><a href="#experience" class="menu__link"><span class="menu__no">05</span><span
+                            class="menu__label">Experience</span></a></li>
+                <li><a href="#receipts" class="menu__link"><span class="menu__no">06</span><span
+                            class="menu__label">Receipts</span></a></li>
+                <li><a href="#contact" class="menu__link"><span class="menu__no">07</span><span
+                            class="menu__label">Contact</span></a></li>
+            </ol>
+            <div class="menu__foot">
+                <div class="theme-dots" role="group" aria-label="Colour theme">
+                    <button type="button" class="theme-dot" data-theme="blood" style="--dot:#B4101C" aria-pressed="true"
+                        title="Blood"></button>
+                    <button type="button" class="theme-dot" data-theme="aged" style="--dot:#932517" aria-pressed="false"
+                        title="Aged"></button>
+                    <button type="button" class="theme-dot" data-theme="indigo" style="--dot:#1F3FAE"
+                        aria-pressed="false" title="Indigo"></button>
+                    <button type="button" class="theme-dot" data-theme="moss" style="--dot:#33603B" aria-pressed="false"
+                        title="Moss"></button>
                 </div>
             </div>
-        </section>
+        </div>
+    </dialog>
 
-        <!-- About Section -->
-        <section id="about">
-            <div class="container">
-                <h2 class="section-title"><span>About Me</span></h2>
-                <div class="about-grid">
-                    <div class="about-image">
-                        <div class="profile-image-wrapper">
-                            <img src="https://avatars.githubusercontent.com/u/84731128?v=4" alt="Akshay Kumar"
-                                class="profile-image" />
-                            <div class="profile-image-glow"></div>
-                        </div>
-                        <!-- GitHub Stats Cards -->
-                        <div class="github-stats">
-                            <div class="stat-item">
-                                <span class="stat-number">7</span>
-                                <span class="stat-label">Repositories</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">4+</span>
-                                <span class="stat-label">Projects</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">5+</span>
-                                <span class="stat-label">Languages</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="about-text">
-                        <p>Hi, I'm Akshay Kumar, a recent B.Tech graduate in Computer Science and Engineering from Government Engineering College, Palamu. I enjoy building scalable software solutions and solving real-world problems through technology.</p>
-                        <p>My core interests are <strong>Software Development</strong>, <strong>Data Science</strong>, <strong>Artificial Intelligence</strong>, and <strong>Machine Learning</strong>. I have hands-on experience with <strong>Python</strong>, <strong>Java</strong>, <strong>C</strong>, <strong>SQL</strong>, and modern development tools through academic and personal projects.</p>
-                        <p>I actively participate in hackathons and technical competitions. I participated in <strong>Smart India Hackathon (SIH'25)</strong> with an AI-Powered Cotton Picking Machine project and won the <strong>Internal Hackathon 2025</strong> at Government Engineering College, Palamu.</p>
-                        <p>I'm currently seeking entry-level opportunities where I can apply my technical skills, contribute to impactful projects, and continue growing as a Software Engineer.</p>
-                        <ul class="about-highlights">
-                            <li><i class="fas fa-check-circle"></i> Data Science & AI/ML</li>
-                            <li><i class="fas fa-check-circle"></i> C, Java, Python, JavaScript</li>
-                            <li><i class="fas fa-check-circle"></i> TensorFlow, OpenCV, Scikit-Learn</li>
-                            <li><i class="fas fa-check-circle"></i> SIH'25 Finalist & Hackathon Winner</li>
-                        </ul>
-                        <div class="about-links">
-                            <a href="https://github.com/a4kshay" target="_blank" class="about-link-btn">
-                                <i class="fab fa-github"></i> GitHub Profile
-                            </a>
-                            <a href="https://www.linkedin.com/in/akshattt/" target="_blank" class="about-link-btn">
-                                <i class="fab fa-linkedin"></i> LinkedIn Profile
-                            </a>
-                        </div>
-                    </div>
+    <!-- Scroll Progress Rail -->
+    <div class="rail" aria-hidden="true">
+        <span class="rail__bar"></span>
+        <span class="rail__chapter"></span>
+    </div>
+
+    <main id="main" tabindex="-1">
+
+        <!-- ═══════ CHAPTER 01 — HERO / OPENING ═══════ -->
+        <section id="opening" class="hero on-paper" aria-labelledby="hero-title">
+            <div class="hero__tone tone" aria-hidden="true"></div>
+            <canvas class="hero__canvas" aria-hidden="true"></canvas>
+            <div class="hero__art" data-intro="art">
+                <div class="living" aria-hidden="true">
+                    <picture>
+                        <img class="living__img" src="art/hero-1400.webp" width="1400" height="958" alt="Anime Hero"
+                            decoding="async" />
+                    </picture>
+                    <canvas class="living__canvas"></canvas>
                 </div>
             </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills">
-            <div class="container">
-                <h2 class="section-title"><span>Technical Skills</span></h2>
-                <div class="skills-grid">
-                    <div class="skill-card">
-                        <i class="fas fa-code skill-icon"></i>
-                        <h3>Languages</h3>
-                        <p>C, Java, Python, JavaScript</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fas fa-brain skill-icon"></i>
-                        <h3>AI / ML</h3>
-                        <p>TensorFlow, PyTorch, OpenCV, YOLO v8, Scikit-Learn</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fas fa-chart-bar skill-icon"></i>
-                        <h3>Data Analysis</h3>
-                        <p>Pandas, NumPy, Matplotlib, Seaborn, Tableau, Power BI</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fas fa-database skill-icon"></i>
-                        <h3>Databases</h3>
-                        <p>MySQL</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fas fa-tools skill-icon"></i>
-                        <h3>Tools</h3>
-                        <p>Git, VS Code, Jupyter, Google Colab</p>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fas fa-globe skill-icon"></i>
-                        <h3>Web Dev</h3>
-                        <p>HTML, CSS, JavaScript, Streamlit</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects">
-            <div class="container">
-                <h2 class="section-title"><span>Featured Projects</span></h2>
-                <div class="projects-grid">
-
-                    <!-- Project 1 — AI-Powered Cotton Picking Machine -->
-                    <div class="project-card featured">
-                        <div class="project-badge">SIH'25 Finalist</div>
-                        <div class="project-content">
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">OpenCV</span>
-                                <span class="tag">TensorFlow</span>
-                                <span class="tag">IoT</span>
-                            </div>
-                            <h3>AI-Powered Cotton Picking Machine</h3>
-                            <p class="project-description">
-                                Low-cost, AI-powered cotton picking machine for small and marginal farmers. A portable,
-                                battery/solar-powered device using OpenCV & TensorFlow to selectively detect and pick
-                                mature cotton bolls with minimal trash content. Developed for Smart India Hackathon
-                                (MoA&FW).
-                            </p>
-                            <div class="project-meta">
-                                <span><i class="fas fa-code-branch"></i> Python</span>
-                                <span><i class="fas fa-calendar"></i> Dec 2025</span>
-                                <span><i class="fas fa-balance-scale"></i> MIT License</span>
-                            </div>
-                            <a href="https://github.com/a4kshay/SIH-2025-Low-Cost-AI-Powered-Cotton-Picking-Machine"
-                                target="_blank" class="btn-outline project-btn">
-                                <i class="fab fa-github"></i> View on GitHub
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 — AI-based Financial Advisor -->
-                    <div class="project-card featured">
-                        <div class="project-badge">Final Year Project</div>
-                        <div class="project-content">
-                            <div class="project-tags">
-                                <span class="tag">JavaScript</span>
-                                <span class="tag">AI</span>
-                                <span class="tag">Finance</span>
-                            </div>
-                            <h3>AI-based Financial Advisor</h3>
-                            <p class="project-description">
-                                An AI-powered financial advisor application built with JavaScript that provides
-                                intelligent financial guidance and recommendations based on user data and market
-                                analysis.
-                            </p>
-                            <div class="project-meta">
-                                <span><i class="fas fa-code-branch"></i> JavaScript</span>
-                                <span><i class="fas fa-calendar"></i> Jun 2026</span>
-                            </div>
-                            <a href="https://github.com/a4kshay/AI-based-Financial-Advisor" target="_blank"
-                                class="btn-outline project-btn">
-                                <i class="fab fa-github"></i> View on GitHub
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 — Employee Salary Prediction -->
-                    <div class="project-card featured">
-                        <div class="project-badge">Internship</div>
-                        <div class="project-content">
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Streamlit</span>
-                                <span class="tag">ML</span>
-                            </div>
-                            <h3>Employee Salary Prediction App</h3>
-                            <p class="project-description">
-                                Developed an app using Python and Streamlit that predicts employee salaries based on
-                                input features like experience, education, and role. Handled data preprocessing, model
-                                development using Scikit-Learn, and web deployment.
-                            </p>
-                            <div class="project-meta">
-                                <span><i class="fas fa-code-branch"></i> Jupyter Notebook</span>
-                                <span><i class="fas fa-calendar"></i> Jul 2025</span>
-                            </div>
-                            <a href="https://github.com/a4kshay/Employee-Salary-Prediction" target="_blank"
-                                class="btn-outline project-btn">
-                                <i class="fab fa-github"></i> View on GitHub
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Project 4 — DCRM App -->
-                    <div class="project-card featured">
-                        <div class="project-badge">Internal Hackathon</div>
-                        <div class="project-content">
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Django</span>
-                                <span class="tag">CRM</span>
-                            </div>
-                            <h3>DCRM App</h3>
-                            <p class="project-description">
-                                An AI-powered diagnostic framework for predictive maintenance of EHV circuit breakers ⚡. It integrates ML (Random Forest & KNN) and Fuzzy Logic to predict health, classify faults, and estimate severity in seconds. Features an interactive web dashboard for real-time monitoring and automated data-driven diagnostics.
-                            </p>
-                            <div class="project-meta">
-                                <span><i class="fas fa-code-branch"></i> Python</span>
-                                <span><i class="fas fa-calendar"></i> Oct 2025</span>
-                            </div>
-                            <a href="https://github.com/a4kshay/DCRM-App" target="_blank"
-                                class="btn-outline project-btn">
-                                <i class="fab fa-github"></i> View on GitHub
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- DSA / Coding Practice Section -->
-        <section id="dsa">
-            <div class="container">
-                <h2 class="section-title"><span>Beyond the Projects</span></h2>
-                <p class="dsa-subtitle">DSA &bull; LeetCode &bull; Java</p>
-
-                <div class="dsa-grid">
-
-                    <!-- 100 Days of Code Card -->
-                    <div class="dsa-card">
-                        <div class="dsa-card-header">
-                            <div class="dsa-icon-wrap">
-                                <i class="fas fa-fire"></i>
-                            </div>
-                            <div class="dsa-badge">Active</div>
-                        </div>
-                        <div class="dsa-card-body">
-                            <h3>100 Days of Code</h3>
-                            <p class="dsa-description">A 100-day journey focused on solving LeetCode problems, strengthening Data Structures &amp; Algorithms, improving problem-solving skills, and building consistency through daily coding.</p>
-                            <div class="dsa-tags">
-                                <span class="tag">Java</span>
-                                <span class="tag">LeetCode</span>
-                                <span class="tag">DSA</span>
-                                <span class="tag">Daily Practice</span>
-                            </div>
-                        </div>
-                        <div class="dsa-card-footer">
-                            <a href="https://github.com/a4kshay/LeetCode" target="_blank" class="btn-outline project-btn">
-                                <i class="fab fa-github"></i> View Repository
-                            </a>
-                            <a href="https://leetcode.com/u/Aakshay04/" target="_blank" class="btn-outline project-btn">
-                                <i class="fas fa-code"></i> LeetCode Profile
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Education & Achievements Section -->
-        <section id="education">
-            <div class="container">
-                <h2 class="section-title"><span>Education & Achievements</span></h2>
-
-                <div class="education-grid">
-                    <!-- Education -->
-                    <div>
-                        <h3 class="gradient-text" style="margin-bottom: 2rem; font-size: 1.8rem;">Education</h3>
-                        <div class="education-list">
-                            <div class="education-item">
-                                <h4 style="font-size: 1.2rem;">B.Tech — Computer Science and Engineering</h4>
-                                <p style="color: var(--accent-primary); font-size: 0.9rem;">2022 - 2026</p>
-                                <p style="color: var(--text-secondary);">Government Engineering College, Palamu</p>
-                                <p style="color: var(--text-secondary); font-size: 0.9rem;">CGPA: 6.98</p>
-                            </div>
-                            <div class="education-item">
-                                <h4 style="font-size: 1.2rem;">Senior Secondary (12th)</h4>
-                                <p style="color: var(--accent-primary); font-size: 0.9rem;">2021 - 2022</p>
-                                <p style="color: var(--text-secondary);">JPK Inter College of Competence</p>
-                                <p style="color: var(--text-secondary); font-size: 0.9rem;">79.40%</p>
-                            </div>
-                            <div class="education-item">
-                                <h4 style="font-size: 1.2rem;">Secondary (10th)</h4>
-                                <p style="color: var(--accent-primary); font-size: 0.9rem;">2019 - 2020</p>
-                                <p style="color: var(--text-secondary);">SRK DAV Public School, Suriya</p>
-                                <p style="color: var(--text-secondary); font-size: 0.9rem;">79.40%</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Achievements & Certs -->
-                    <div>
-                        <h3 class="gradient-text" style="margin-bottom: 2rem; font-size: 1.8rem;">Honors &
-                            Certifications</h3>
-                        <ul class="achievements-list">
-                            <li style="display: flex; gap: 1rem; align-items: start;">
-                                <i class="fas fa-trophy" style="color: goldenrod; margin-top: 5px;"></i>
-                                <div>
-                                    <h4>SIH'25 Finalist</h4>
-                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Smart India Hackathon
-                                        Finalist with the AI-Powered Cotton Picking Machine project.</p>
-                                </div>
-                            </li>
-                            <li style="display: flex; gap: 1rem; align-items: start;">
-                                <i class="fas fa-medal" style="color: silver; margin-top: 5px;"></i>
-                                <div>
-                                    <h4>Winner Internal Hackathon, 2025</h4>
-                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">GEC Palamu</p>
-                                </div>
-                            </li>
-                            <li style="display: flex; gap: 1rem; align-items: start;">
-                                <i class="fas fa-certificate"
-                                    style="color: var(--accent-primary); margin-top: 5px;"></i>
-                                <div>
-                                    <h4>Software Engineering Virtual Experience</h4>
-                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Accenture Nordics -
-                                        Forage</p>
-                                </div>
-                            </li>
-                            <li style="display: flex; gap: 1rem; align-items: start;">
-                                <i class="fas fa-certificate"
-                                    style="color: var(--accent-primary); margin-top: 5px;"></i>
-                                <div>
-                                    <h4>Artificial Intelligence Fundamentals</h4>
-                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">IBM SkillsBuild</p>
-                                </div>
-                            </li>
-                            <li style="display: flex; gap: 1rem; align-items: start;">
-                                <i class="fas fa-certificate"
-                                    style="color: var(--accent-primary); margin-top: 5px;"></i>
-                                <div>
-                                    <h4><a href="Python.pdf" target="_blank" style="color: inherit; text-decoration: none;" onmouseover="this.style.color='var(--accent-primary)'" onmouseout="this.style.color='inherit'">Complete 2026 Python Bootcamp: Learn Python from Scratch</a></h4>
-                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">CodeWithHarry</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact">
-            <div class="container">
-                <h2 class="section-title"><span>Get In Touch</span></h2>
-                <div class="contact-container">
-                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
-                        Interested in collaborating or have a question? Feel free to reach out!
+            <div class="hero__stage">
+                <div class="hero__top" data-reveal="fade">
+                    <p class="hero__mark" aria-hidden="true">
+                        <span class="jp" lang="ja">第一章</span>
+                        <span class="label">Chapter 01</span>
                     </p>
-
-                    <div style="margin-bottom: 2rem; display: flex; flex-direction: column; gap: 1rem;">
-                        <a href="mailto:a4kshayy@gmail.com" class="contact-link">
-                            <i class="fas fa-envelope"></i> a4kshayy@gmail.com
-                        </a>
-                        <a href="tel:+919142701486" class="contact-link">
-                            <i class="fas fa-phone"></i> +91 9142701486
-                        </a>
-                    </div>
-
-                    <form class="contact-form" id="contact-form">
-                        <div class="form-group">
-                            <input type="text" id="name" placeholder="Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" placeholder="Email" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="message" rows="5" placeholder="Message" required></textarea>
-                        </div>
-                        <button type="submit" class="btn">Send Message</button>
-                    </form>
-                    <div class="social-links">
-                        <a href="https://github.com/a4kshay" target="_blank" title="GitHub"><i
-                                class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/akshattt/" target="_blank" title="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                        <a href="mailto:a4kshayy@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                    <p class="hero__eyebrow label">
+                        <span class="hero__eyebrow-rule" aria-hidden="true"></span>
+                        CS Engineer · New Delhi, India
+                    </p>
+                </div>
+                <div class="hero__title">
+                    <svg class="hero__slash" viewBox="0 0 1300 440" preserveAspectRatio="none" aria-hidden="true"
+                        focusable="false">
+                        <defs>
+                            <filter id="rough-edge" x="-5%" y="-30%" width="110%" height="160%">
+                                <feTurbulence type="fractalNoise" baseFrequency="0.018 0.09" numOctaves="3" seed="7">
+                                </feTurbulence>
+                                <feDisplacementMap in="SourceGraphic" scale="46"></feDisplacementMap>
+                            </filter>
+                        </defs>
+                        <g data-intro="slash">
+                            <path filter="url(#rough-edge)" d="M-20 300 L1320 60 L1320 150 L-20 400 Z"></path>
+                        </g>
+                    </svg>
+                    <h1 id="hero-title" class="hero__name display">
+                        <span class="hero__line"><span class="hero__word">Akshay</span></span>
+                        <span class="hero__line hero__line--b"><span class="hero__word outline-text">Kumar</span></span>
+                    </h1>
+                    <div class="hero__inkmask" aria-hidden="true">
+                        <span class="hero__name display">
+                            <span class="hero__line"><span class="hero__word outline-text">Akshay</span></span>
+                            <span class="hero__line hero__line--b"><span class="hero__word">Kumar</span></span>
+                        </span>
                     </div>
                 </div>
             </div>
+            <div class="hero__foot">
+                <div class="hero__pitch">
+                    <p class="hero__lede serif" data-reveal="fade">
+                        I code, I learn, I build — <em class="accent">and I ship it.</em>
+                    </p>
+                    <div class="hero__cta" data-reveal="fade">
+                        <a href="#work" class="btn" data-magnetic="true">View the work <span class="arrow"
+                                aria-hidden="true">→</span></a>
+                        <a href="#contact" class="btn btn--ghost" data-magnetic="true">Get in touch</a>
+                    </div>
+            </div>
         </section>
+
+        <!-- ═══════ MARQUEE TAPE 1 ═══════ -->
+        <div class="tapes" aria-hidden="true">
+            <div class="tape tape--a display">
+                <div class="tape__track">
+                    <span class="tape__run">
+                        <span class="tape__item">Python<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Java<span class="tape__star">✦</span></span>
+                        <span class="tape__item">TensorFlow<span class="tape__star">✦</span></span>
+                        <span class="tape__item">OpenCV<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Scikit-Learn<span class="tape__star">✦</span></span>
+                        <span class="tape__item">SQL<span class="tape__star">✦</span></span>
+                        <span class="tape__item">JavaScript<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Streamlit<span class="tape__star">✦</span></span>
+                    </span>
+                    <span class="tape__run">
+                        <span class="tape__item">Python<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Java<span class="tape__star">✦</span></span>
+                        <span class="tape__item">TensorFlow<span class="tape__star">✦</span></span>
+                        <span class="tape__item">OpenCV<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Scikit-Learn<span class="tape__star">✦</span></span>
+                        <span class="tape__item">SQL<span class="tape__star">✦</span></span>
+                        <span class="tape__item">JavaScript<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Streamlit<span class="tape__star">✦</span></span>
+                    </span>
+                </div>
+            </div>
+            <div class="tape tape--b display">
+                <div class="tape__track">
+                    <span class="tape__run">
+                        <span class="tape__item">AI/ML Engineer<span class="tape__star">✦</span></span>
+                        <span class="tape__item">SIH'25 Finalist<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Data Science<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Open to work<span class="tape__star">✦</span></span>
+                    </span>
+                    <span class="tape__run">
+                        <span class="tape__item">AI/ML Engineer<span class="tape__star">✦</span></span>
+                        <span class="tape__item">SIH'25 Finalist<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Data Science<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Open to work<span class="tape__star">✦</span></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ CHAPTER 02 — SELECTED WORK ═══════ -->
+        <section id="work" class="chapter on-paper-2" aria-labelledby="work-title">
+            <header class="chead">
+                <span class="chead__ghost display outline-text" aria-hidden="true">02</span>
+                <p class="chead__label label" data-reveal="up">
+                    <span class="jp" lang="ja" aria-hidden="true">第二章</span>
+                    <span aria-hidden="true">//</span> Chapter 02 — Selected work
+                </p>
+                <h2 id="work-title" class="chead__title display" data-reveal="lines">
+                    Selected <span class="accent">work</span>
+                </h2>
+                <p class="chead__intro" data-reveal="up">
+                    Four projects, each built for a real problem. Open a panel for the full story.
+                </p>
+            </header>
+
+            <ol class="panels">
+                <!-- Project 1 -->
+                <li class="panel" data-reveal="clip">
+                    <a class="pcard"
+                        href="https://github.com/a4kshay/SIH-2025-Low-Cost-AI-Powered-Cotton-Picking-Machine"
+                        target="_blank">
+                        <div class="pcard__body">
+                            <p class="pcard__meta label">
+                                <span>AI/ML + IoT Engineer</span>
+                                <span class="tag tag--accent">SIH'25 Finalist</span>
+                            </p>
+                            <h3 class="pcard__title display">AI-Powered Cotton Picking Machine</h3>
+                            <p class="pcard__line">Low-cost, AI-powered cotton picker for small farmers. Uses OpenCV &
+                                TensorFlow to detect and pick mature cotton bolls. Built for Smart India Hackathon
+                                (MoA&FW).</p>
+                            <p class="pcard__foot label">
+                                <span>Python · OpenCV · TensorFlow · IoT</span>
+                                <span class="pcard__open">View <span aria-hidden="true">→</span></span>
+                            </p>
+                        </div>
+                    </a>
+                </li>
+
+                <!-- Project 2 -->
+                <li class="panel" data-reveal="clip">
+                    <a class="pcard" href="https://github.com/a4kshay/AI-based-Financial-Advisor" target="_blank">
+                        <div class="pcard__body">
+                            <p class="pcard__meta label">
+                                <span>Full Stack Developer</span>
+                                <span class="tag tag--accent">Final Year</span>
+                            </p>
+                            <h3 class="pcard__title display">AI-based Financial Advisor</h3>
+                            <p class="pcard__line">An AI-powered financial advisor that provides intelligent guidance
+                                and recommendations based on user data and market analysis.</p>
+                            <p class="pcard__foot label">
+                                <span>JavaScript · AI · Finance</span>
+                                <span class="pcard__open">View <span aria-hidden="true">→</span></span>
+                            </p>
+                        </div>
+                    </a>
+                </li>
+
+                <!-- Project 3 -->
+                <li class="panel" data-reveal="clip">
+                    <a class="pcard" href="https://github.com/a4kshay/Employee-Salary-Prediction" target="_blank">
+                        <div class="pcard__body">
+                            <p class="pcard__meta label">
+                                <span>ML Engineer</span>
+                                <span class="tag tag--accent">Internship</span>
+                            </p>
+                            <h3 class="pcard__title display">Employee Salary Prediction</h3>
+                            <p class="pcard__line">Predicts employee salaries based on experience, education, and role.
+                                Data preprocessing, Scikit-Learn model development, and Streamlit web deployment.</p>
+                            <p class="pcard__foot label">
+                                <span>Python · Streamlit · Scikit-Learn</span>
+                                <span class="pcard__open">View <span aria-hidden="true">→</span></span>
+                            </p>
+                        </div>
+                    </a>
+                </li>
+
+                <!-- Project 4 -->
+                <li class="panel" data-reveal="clip">
+                    <a class="pcard" href="https://github.com/a4kshay/DCRM-App" target="_blank">
+                        <div class="pcard__body">
+                            <p class="pcard__meta label">
+                                <span>Python Developer</span>
+                                <span class="tag tag--accent">Hackathon Winner</span>
+                            </p>
+                            <h3 class="pcard__title display">DCRM App</h3>
+                            <p class="pcard__line">AI-powered diagnostic framework for predictive maintenance of EHV
+                                circuit breakers. Integrates ML (Random Forest & KNN) and Fuzzy Logic for health
+                                prediction and fault classification.</p>
+                            <p class="pcard__foot label">
+                                <span>Python · Django · ML · Fuzzy Logic</span>
+                                <span class="pcard__open">View <span aria-hidden="true">→</span></span>
+                            </p>
+                        </div>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ═══════ MARQUEE TAPE 2 ═══════ -->
+        <div class="tapes" aria-hidden="true">
+            <div class="tape tape--a display">
+                <div class="tape__track">
+                    <span class="tape__run">
+                        <span class="tape__item">Code<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Learn<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Build<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Open to work<span class="tape__star">✦</span></span>
+                    </span>
+                    <span class="tape__run">
+                        <span class="tape__item">Code<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Learn<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Build<span class="tape__star">✦</span></span>
+                        <span class="tape__item">Open to work<span class="tape__star">✦</span></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ CHAPTER 03 — THE STACK ═══════ -->
+        <section id="stack" class="chapter on-ink" aria-labelledby="stack-title">
+            <header class="chead">
+                <span class="chead__ghost display outline-text" aria-hidden="true">03</span>
+                <p class="chead__label label" data-reveal="up">
+                    <span class="jp" lang="ja" aria-hidden="true">第三章</span>
+                    <span aria-hidden="true">//</span> Chapter 03 — The stack
+                </p>
+                <h2 id="stack-title" class="chead__title display" data-reveal="lines">
+                    Every <span class="accent">layer</span>
+                </h2>
+                <p class="chead__intro" data-reveal="up">
+                    Not a wall of logos. What I use at each level, and where I have used it.
+                </p>
+            </header>
+
+            <ol class="layers">
+                <li class="layer open" style="--i:0">
+                    <p class="layer__strip label">
+                        <span class="layer__no">00</span>
+                        <span class="layer__tab">Languages</span>
+                        <span class="layer__hint">What I write in</span>
+                    </p>
+                    <div class="layer__body">
+                        <div class="layer__head">
+                            <h3 class="layer__name display">Languages</h3>
+                            <p class="layer__blurb serif"><em>What I write in</em></p>
+                        </div>
+                        <div class="layer__detail">
+                            <ul class="layer__tech" aria-label="Languages">
+                                <li>C</li>
+                                <li>Java</li>
+                                <li>Python</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="layer" style="--i:1">
+                    <p class="layer__strip label">
+                        <span class="layer__no">01</span>
+                        <span class="layer__tab">AI / ML</span>
+                        <span class="layer__hint">What thinks</span>
+                    </p>
+                    <div class="layer__body">
+                        <div class="layer__head">
+                            <h3 class="layer__name display">AI / ML</h3>
+                            <p class="layer__blurb serif"><em>What thinks</em></p>
+                        </div>
+                        <div class="layer__detail">
+                            <ul class="layer__tech" aria-label="AI/ML technologies">
+                                <li>TensorFlow</li>
+                                <li>PyTorch</li>
+                                <li>OpenCV</li>
+                                <li>YOLO v8</li>
+                                <li>Scikit-Learn</li>
+                            </ul>
+                            <p class="layer__used"><span class="tag tag--line">Used in</span> Cotton Picking Machine ·
+                                Salary Prediction · DCRM App</p>
+                        </div>
+                    </div>
+                </li>
+                <li class="layer" style="--i:2">
+                    <p class="layer__strip label">
+                        <span class="layer__no">02</span>
+                        <span class="layer__tab">Data</span>
+                        <span class="layer__hint">What analyzes</span>
+                    </p>
+                    <div class="layer__body">
+                        <div class="layer__head">
+                            <h3 class="layer__name display">Data Analysis</h3>
+                            <p class="layer__blurb serif"><em>What analyzes</em></p>
+                        </div>
+                        <div class="layer__detail">
+                            <ul class="layer__tech" aria-label="Data tools">
+                                <li>Pandas</li>
+                                <li>NumPy</li>
+                                <li>Matplotlib</li>
+                                <li>Seaborn</li>
+                                <li>Tableau</li>
+                                <li>Power BI</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="layer" style="--i:3">
+                    <p class="layer__strip label">
+                        <span class="layer__no">03</span>
+                        <span class="layer__tab">Database</span>
+                        <span class="layer__hint">What remembers</span>
+                    </p>
+                    <div class="layer__body">
+                        <div class="layer__head">
+                            <h3 class="layer__name display">Database</h3>
+                            <p class="layer__blurb serif"><em>What remembers</em></p>
+                        </div>
+                        <div class="layer__detail">
+                            <ul class="layer__tech" aria-label="Database">
+                                <li>MySQL</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="layer" style="--i:4">
+                    <p class="layer__strip label">
+                        <span class="layer__no">04</span>
+                        <span class="layer__tab">Web Dev</span>
+                        <span class="layer__hint">What people touch</span>
+                    </p>
+                    <div class="layer__body">
+                        <div class="layer__head">
+                            <h3 class="layer__name display">Web Dev</h3>
+                            <p class="layer__blurb serif"><em>What people touch</em></p>
+                        </div>
+                        <div class="layer__detail">
+                            <ul class="layer__tech" aria-label="Web Dev">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>Streamlit</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="layer layer--top on-accent" style="--i:5">
+                    <p class="layer__strip label">
+                        <span class="layer__no">05</span>
+                        <span class="layer__tab">Tools</span>
+                        <span class="layer__hint">What ships it</span>
+                    </p>
+                    <div class="layer__body">
+                        <div class="layer__head">
+                            <h3 class="layer__name display">Tools</h3>
+                            <p class="layer__blurb serif"><em>What ships it</em></p>
+                        </div>
+                        <div class="layer__detail">
+                            <ul class="layer__tech" aria-label="Tools">
+                                <li>Git</li>
+                                <li>VS Code</li>
+                                <li>Jupyter</li>
+                                <li>Google Colab</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ═══════ STATEMENT BREAK ═══════ -->
+        <section class="statement on-ink" aria-label="Code. Learn. Build.">
+            <div class="statement__cut" data-reveal="slit">
+                <span class="statement__lines" aria-hidden="true"></span>
+                <picture class="art statement__art">
+                    <img src="art/eyes-2200.webp" width="2200" height="943" alt="Manga eyes" loading="lazy"
+                        decoding="async" />
+                </picture>
+            </div>
+            <p class="statement__text display" aria-hidden="true">
+                <span>Code</span><i>✦</i>
+                <span class="outline-text">Learn</span><i>✦</i>
+                <span>Build</span><i>✦</i>
+                <span class="outline-text statement__last">Shipping > scrolling</span>
+            </p>
+        </section>
+
+        <!-- ═══════ CHAPTER 04 — STORY / ABOUT ═══════ -->
+        <section id="story" class="chapter story on-paper" aria-labelledby="story-title">
+            <header class="chead">
+                <span class="chead__ghost display outline-text" aria-hidden="true">04</span>
+                <p class="chead__label label" data-reveal="up">
+                    <span class="jp" lang="ja" aria-hidden="true">第四章</span>
+                    <span aria-hidden="true">//</span> Chapter 04 — Story
+                </p>
+                <h2 id="story-title" class="chead__title display" data-reveal="lines">
+                    The <span class="accent">author</span>
+                </h2>
+            </header>
+
+            <div class="spage">
+                <article class="spanel spanel--now" data-reveal="clip">
+                    <p class="spanel__no label">1</p>
+                    <div class="spanel__cap">
+                        <h3 class="display">Now <span class="spanel__live" aria-hidden="true"></span></h3>
+                        <p>Looking for entry-level opportunities in Software Engineering, Data Science, or AI/ML.
+                            Currently deepening DSA through the 100 Days of Code challenge on LeetCode.</p>
+                    </div>
+                </article>
+
+                <article class="spanel spanel--place" data-reveal="clip">
+                    <p class="spanel__no label">2</p>
+                    <div class="spanel__cap">
+                        <h3 class="display">Graduation</h3>
+                        <p>B.Tech in Computer Science and Engineering from Government Engineering College, Palamu. Class
+                            of 2026.</p>
+                    </div>
+                </article>
+
+                <article class="spanel spanel--quote" data-reveal="clip">
+                    <span class="spanel__tone tone" aria-hidden="true"></span>
+                    <p class="spanel__no label">3</p>
+                    <blockquote class="serif">
+                        <p>"Learn by building <em class="accent">real things</em>, not isolated tutorials."</p>
+                    </blockquote>
+                    <p class="spanel__side">Every project here solves a real problem, not a course exercise.</p>
+                </article>
+
+                <article class="spanel spanel--deadline" data-reveal="clip">
+                    <p class="spanel__no label">4</p>
+                    <div class="spanel__cap">
+                        <h3 class="display">Hackathons</h3>
+                        <p>Smart India Hackathon (SIH'25) and Internal Hackathon 2025 at GEC Palamu are where my best
+                            work began — real deadlines, real problems.</p>
+                    </div>
+                </article>
+
+                <article class="spanel spanel--motto on-ink" data-reveal="clip">
+                    <p class="spanel__no label">5</p>
+                    <p class="spanel__motto display">Code <span class="accent" aria-hidden="true">•</span> Learn <span
+                            class="accent" aria-hidden="true">•</span> Build</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ═══════ CHAPTER 05 — EXPERIENCE & EDUCATION ═══════ -->
+        <section id="experience" class="chapter on-paper-2" aria-labelledby="experience-title">
+            <header class="chead">
+                <span class="chead__ghost display outline-text" aria-hidden="true">05</span>
+                <p class="chead__label label" data-reveal="up">
+                    <span class="jp" lang="ja" aria-hidden="true">第五章</span>
+                    <span aria-hidden="true">//</span> Chapter 05 — Experience
+                </p>
+                <h2 id="experience-title" class="chead__title display" data-reveal="lines">
+                    The <span class="accent">journey</span>
+                </h2>
+            </header>
+
+            <ol class="xp">
+                <li class="xp__item" data-reveal="up">
+                    <div class="xp__side">
+                        <p class="xp__period label">2022 — 2026</p>
+                        <span class="xp__no display outline-text" aria-hidden="true">01</span>
+                    </div>
+                    <div class="xp__main">
+                        <h3 class="xp__role display">B.Tech — Computer Science & Engineering</h3>
+                        <p class="xp__org">Government Engineering College, Palamu <span aria-hidden="true">·</span>
+                            CGPA: 6.98</p>
+                    </div>
+                </li>
+                <li class="xp__item" data-reveal="up">
+                    <div class="xp__side">
+                        <p class="xp__period label">2021 — 2022</p>
+                        <span class="xp__no display outline-text" aria-hidden="true">02</span>
+                    </div>
+                    <div class="xp__main">
+                        <h3 class="xp__role display">Senior Secondary (12th) — 79.40%</h3>
+                        <p class="xp__org">JPK Inter College of Competence</p>
+                    </div>
+                </li>
+                <li class="xp__item" data-reveal="up">
+                    <div class="xp__side">
+                        <p class="xp__period label">2019 — 2020</p>
+                        <span class="xp__no display outline-text" aria-hidden="true">03</span>
+                    </div>
+                    <div class="xp__main">
+                        <h3 class="xp__role display">Secondary (10th) — 79.40%</h3>
+                        <p class="xp__org">SRK DAV Public School, Suriya</p>
+                    </div>
+                </li>
+                <li class="xp__item" data-reveal="up">
+                    <div class="xp__side">
+                        <p class="xp__period label">Ongoing</p>
+                        <span class="xp__no display outline-text" aria-hidden="true">04</span>
+                    </div>
+                    <div class="xp__main">
+                        <h3 class="xp__role display">100 Days of Code — LeetCode</h3>
+                        <p class="xp__org">DSA practice in Java <span aria-hidden="true">·</span> <a
+                                href="https://leetcode.com/u/Aakshay04/" target="_blank" class="textlink">LeetCode
+                                Profile ↗</a></p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ═══════ CHAPTER 06 — RECEIPTS / ACHIEVEMENTS ═══════ -->
+        <section id="receipts" class="chapter on-paper" aria-labelledby="receipts-title">
+            <header class="chead">
+                <span class="chead__ghost display outline-text" aria-hidden="true">06</span>
+                <p class="chead__label label" data-reveal="up">
+                    <span class="jp" lang="ja" aria-hidden="true">第六章</span>
+                    <span aria-hidden="true">//</span> Chapter 06 — Receipts
+                </p>
+                <h2 id="receipts-title" class="chead__title display" data-reveal="lines">
+                    The <span class="accent">receipts</span>
+                </h2>
+                <p class="chead__intro" data-reveal="up">
+                    Hackathon results and certifications — each earned through real work.
+                </p>
+            </header>
+
+            <ul class="tickets">
+                <li class="ticket" data-reveal="fold">
+                    <p class="ticket__no label">Receipt No. 01</p>
+                    <p class="ticket__rank display">SIH'25 Finalist</p>
+                    <h3 class="ticket__event">Smart India Hackathon</h3>
+                    <p class="ticket__detail label">AI-Powered Cotton Picking Machine</p>
+                    <span class="ticket__stamp display" aria-hidden="true">Received</span>
+                </li>
+                <li class="ticket" data-reveal="fold">
+                    <p class="ticket__no label">Receipt No. 02</p>
+                    <p class="ticket__rank display">Winner</p>
+                    <h3 class="ticket__event">Internal Hackathon 2025</h3>
+                    <p class="ticket__detail label">GEC Palamu</p>
+                    <span class="ticket__stamp display" aria-hidden="true">Received</span>
+                </li>
+                <li class="ticket" data-reveal="fold">
+                    <p class="ticket__no label">Receipt No. 03</p>
+                    <p class="ticket__rank display">Certified</p>
+                    <h3 class="ticket__event">Software Eng. Virtual Experience</h3>
+                    <p class="ticket__detail label">Accenture Nordics — Forage</p>
+                    <span class="ticket__stamp display" aria-hidden="true">Received</span>
+                </li>
+                <li class="ticket" data-reveal="fold">
+                    <p class="ticket__no label">Receipt No. 04</p>
+                    <p class="ticket__rank display">Certified</p>
+                    <h3 class="ticket__event">AI Fundamentals</h3>
+                    <p class="ticket__detail label">IBM SkillsBuild</p>
+                    <span class="ticket__stamp display" aria-hidden="true">Received</span>
+                </li>
+                <li class="ticket" data-reveal="fold">
+                    <p class="ticket__no label">Receipt No. 05</p>
+                    <p class="ticket__rank display">Certified</p>
+                    <h3 class="ticket__event"><a href="Python.pdf" target="_blank" class="textlink">Python Bootcamp
+                            2026</a></h3>
+                    <p class="ticket__detail label">CodeWithHarry</p>
+                    <span class="ticket__stamp display" aria-hidden="true">Received</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ═══════ CHAPTER 07 — CONTACT ═══════ -->
+        <section id="contact" class="chapter contact on-ink" aria-labelledby="contact-title">
+            <span class="contact__tone tone" aria-hidden="true"></span>
+            <header class="chead">
+                <span class="chead__ghost display outline-text" aria-hidden="true">07</span>
+                <p class="chead__label label" data-reveal="up">
+                    <span class="jp" lang="ja" aria-hidden="true">第七章</span>
+                    <span aria-hidden="true">//</span> Chapter 07 — Contact
+                </p>
+                <h2 id="contact-title" class="chead__title display" data-reveal="lines">
+                    Next chapter: <span class="accent">your project.</span>
+                </h2>
+            </header>
+
+            <div class="contact__grid">
+                <p class="contact__lede serif" data-reveal="up">
+                    Interested in collaborating or have a question? Tell me what you need.
+                </p>
+                <div class="contact__mail" data-reveal="up">
+                    <p class="label">Write to</p>
+                    <a class="contact__email display" href="mailto:a4kshayy@gmail.com">a4kshayy<wbr>@gmail.com</a>
+                    <div class="contact__actions">
+                        <a class="btn" href="mailto:a4kshayy@gmail.com?subject=Project%20enquiry" data-magnetic="true">
+                            Start a project <span class="arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="btn btn--ghost" href="tel:+919142701486" data-magnetic="true">Call me</a>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="contact__links">
+                <li data-reveal="up">
+                    <a href="https://github.com/a4kshay" target="_blank" rel="noreferrer" class="contact__link">
+                        <span class="label">GitHub</span>
+                        <span class="contact__handle display">a4kshay</span>
+                        <span class="contact__arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-reveal="up">
+                    <a href="https://www.linkedin.com/in/akshattt/" target="_blank" rel="noreferrer"
+                        class="contact__link">
+                        <span class="label">LinkedIn</span>
+                        <span class="contact__handle display">akshattt</span>
+                        <span class="contact__arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-reveal="up">
+                    <a href="https://leetcode.com/u/Aakshay04/" target="_blank" rel="noreferrer" class="contact__link">
+                        <span class="label">LeetCode</span>
+                        <span class="contact__handle display">Aakshay04</span>
+                        <span class="contact__arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="year"></span> Akshay Kumar. All Rights Reserved.</p>
-            <div class="footer-links">
-                <a href="https://github.com/a4kshay" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/akshattt/" target="_blank"><i class="fab fa-linkedin"></i></a>
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="credits on-ink">
+        <div class="credits__top">
+            <div class="credits__end">
+                <span class="credits__kan jp" lang="ja" aria-hidden="true">完</span>
+                <p class="display">End of volume 01</p>
             </div>
+        </div>
+        <div class="credits__cols">
+            <p><span class="label">Author</span>Akshay Kumar<br>CS Engineer | New Delhi, India</p>
+            <p><span class="label">Made with</span>HTML, CSS, JavaScript</p>
+            <p><span class="label">© <span id="year"></span></span>Akshay Kumar.<br><a href="#opening"
+                    class="textlink">Read it again ↑</a></p>
         </div>
     </footer>
 
