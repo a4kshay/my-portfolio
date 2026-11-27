@@ -993,7 +993,7 @@ html[data-loading] .hero__inkmask {
 /* ═══════ STORY / ABOUT ═══════ */
 .spage {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.4rem;
 }
 .spanel {
@@ -1067,6 +1067,11 @@ html[data-loading] .hero__inkmask {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center;
   min-height: 200px;
+}
+.spanel--standalone {
+  margin-top: 1.4rem;
+  width: 100%;
+  min-height: 140px;
 }
 .spanel__motto {
   font-size: clamp(1.6rem, 4vw, 2.8rem);
