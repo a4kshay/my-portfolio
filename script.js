@@ -461,3 +461,20 @@ document.querySelectorAll('[data-magnetic="true"]').forEach(btn => {
         btn.style.transform = '';
     });
 });
+
+// ─── One-Click Copy Email (Recruiter Convenience) ───
+document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-copy-email');
+        const originalText = btn.textContent;
+        try {
+            await navigator.clipboard.writeText(email);
+            btn.textContent = 'Copied ✓';
+        } catch {
+            btn.textContent = email;
+        }
+        setTimeout(() => {
+            btn.textContent = originalText;
+        }, 2000);
+    });
+});
