@@ -478,3 +478,11 @@ document.querySelectorAll('[data-copy-email]').forEach(btn => {
         }, 2000);
     });
 });
+
+// ─── 3D Flip Certificate Cards (Tap / Click support) ───
+document.querySelectorAll('.ticket--flip').forEach(card => {
+    card.addEventListener('click', (e) => {
+        if (e.target.closest('.ticket__open-pdf')) return;
+        card.classList.toggle('is-flipped');
+    });
+});
