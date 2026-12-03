@@ -486,3 +486,51 @@ document.querySelectorAll('.ticket--flip').forEach(card => {
         card.classList.toggle('is-flipped');
     });
 });
+
+// ─── Accurate Anchor Scrolling (accounts for expanding stack layers) ───
+function scrollToHashTarget(hash, smooth = true) {
+    if (!hash || hash === '#') return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+
+    const layersContainer = document.querySelector('.layers');
+    if (layersContainer) layersContainer.classList.add('layers--instant');
+
+    // Pre-open any stack layers above the target so page height is accurate before scrolling
+    const targetDocTop = target.getBoundingClientRect().top + window.scrollY;
+    layers.forEach(layer => {
+        const layerDocTop = layer.getBoundingClientRect().top + window.scrollY;
+        if (layerDocTop < targetDocTop) {
+            layer.classList.add('open');
+        }
+    });
+
+    // Force synchronous reflow so expanded layer heights are immediately reflected
+    void target.offsetHeight;
+    const finalTop = target.getBoundingClientRect().top + window.scrollY - 72;
+
+    if (layersContainer) {
+        requestAnimationFrame(() => layersContainer.classList.remove('layers--instant'));
+    }
+
+    window.scrollTo({
+        top: Math.max(0, finalTop),
+        behavior: smooth ? 'smooth' : 'auto'
+    });
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#' || !document.querySelector(hash)) return;
+        e.preventDefault();
+        history.pushState(null, '', hash);
+        scrollToHashTarget(hash, true);
+    });
+});
+
+if (window.location.hash) {
+    window.addEventListener('load', () => {
+        scrollToHashTarget(window.location.hash, false);
+    });
+}

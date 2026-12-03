@@ -119,7 +119,10 @@ body       { font-family: 'Archivo', sans-serif; font-size: 15px; }
 
 /* ═══════ RESET & BASE ═══════ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
 
 body {
   background: var(--paper);
@@ -960,6 +963,9 @@ html[data-loading] .hero__inkmask {
   padding: 0 clamp(1.4rem, 2.5vw, 2.5rem);
   width: 100%;
 }
+.layers--instant .layer__body {
+  transition: none !important;
+}
 .layer.open .layer__body,
 .layer:hover .layer__body {
   max-height: 420px;
@@ -1260,7 +1266,7 @@ html[data-loading] .hero__inkmask {
   background: transparent;
   overflow: visible;
   perspective: 1200px;
-  min-height: 215px;
+  min-height: 245px;
   cursor: pointer;
 }
 .ticket--flip:hover {
@@ -1271,19 +1277,16 @@ html[data-loading] .hero__inkmask {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 215px;
+  min-height: 245px;
   transform-style: preserve-3d;
   transition: transform .65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ticket--flip:hover .ticket__inner,
-.ticket--flip:focus-within .ticket__inner,
 .ticket--flip.is-flipped .ticket__inner {
   transform: rotateY(180deg);
 }
 .ticket__front,
 .ticket__back {
-  position: absolute;
-  inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border: 1px solid var(--rule);
@@ -1292,12 +1295,18 @@ html[data-loading] .hero__inkmask {
   overflow: hidden;
 }
 .ticket__front {
-  padding: 2rem;
+  position: relative;
+  height: 100%;
+  min-height: 245px;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  z-index: 2;
 }
 .ticket__back {
+  position: absolute;
+  inset: 0;
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
@@ -1313,23 +1322,57 @@ html[data-loading] .hero__inkmask {
   opacity: .85;
 }
 .ticket__preview {
+  display: block;
   width: 100%;
-  flex: 1;
+  height: 0;
+  flex: 1 1 0%;
+  min-height: 0;
   border: 0;
   background: #fff;
   pointer-events: none;
 }
 .ticket__preview--img {
   object-fit: cover;
-  object-position: center;
-  min-height: 0;
+  object-position: center top;
 }
 .ticket__preview--contain {
   object-fit: contain;
   object-position: center;
   background: var(--ink);
   padding: 6px;
-  min-height: 0;
+}
+.ticket__cert-card {
+  flex: 1;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+}
+.ticket__cert-issuer {
+  color: var(--accent-light);
+  font-size: .64rem;
+  letter-spacing: .08em;
+}
+.ticket__cert-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--paper);
+}
+.ticket__cert-meta {
+  font-size: .78rem;
+  color: rgba(236, 231, 220, 0.78);
+  line-height: 1.45;
+}
+.ticket__cert-id {
+  font-size: .6rem;
+  color: var(--muted);
+  margin-top: .2rem;
 }
 .ticket__open-pdf {
   display: block;
